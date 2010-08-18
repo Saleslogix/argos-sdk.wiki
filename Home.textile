@@ -5,7 +5,3 @@ This repository contains the following:
 h3. Overview
 
 [[Framework Components]]
-
-h3. Customization
-
-[[Creating A List View]]
