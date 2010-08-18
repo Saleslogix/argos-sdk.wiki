@@ -11,4 +11,5 @@ Customization
 [[Creating A New List View]]
 [[Creating A New Detail View]]
 [[Detail View Layout]]
+[[Edit View Layout]]
 [[Built-In Templates & Formatting Functions]]
