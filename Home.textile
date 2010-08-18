@@ -1,5 +1,11 @@
-Welcome to the argos-sdk wiki!
+This repository contains the following:
 
-h2. The SData Mobile Application Framework
+* A framework for developing mobile applications driven by SData.
+
+h2. Overview
 
 [[Framework Components]]
+
+h2. Customization
+
+[[Creating A New List View]]
