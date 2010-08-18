@@ -26,7 +26,7 @@ This definition describes a field to be displayed.  There are a number of option
 *** @test@: A RegExp to use for validation (see RegExp option above).
 *** @message@: A message to use if validation falis.  Can be a format string that accepts a value and a field (in that order) or a function that accepts a value and a field (in that order) and returns a string with the error message.
 
-h4. Text Field Definition
+h3. Text Field Definition
 
 These options pertain to a field with a @type@ of @text@.
 
