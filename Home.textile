@@ -2,10 +2,10 @@ This repository contains the following:
 
 * A framework for developing mobile applications driven by SData.
 
-h3. Overview
+h2. Overview
 
 [[Framework Components]]
 
-h3. Customization
+h2. Customization
 
 [[Creating A New List View]]
