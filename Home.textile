@@ -1,1 +1,5 @@
 Welcome to the argos-sdk wiki!
+
+h2. The SData Mobile Application Framework
+
+[[Framework Components]]
