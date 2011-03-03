@@ -141,4 +141,41 @@ The function to merge configuration will be provided by the API in the near futu
 
 ## Setting Up A Development Environment
 
+In order to test your module, you'll need to create a development shell to run it in.  The best way to do this is to copy the `index-dev.html` from the product for which your module is target, place it in the base folder, and rename it to `index-dev-<< module name>>.html`, i.e. `index-dev-sample.html`. 
+
+Next, the source files for the module must be referenced by the shell.  It's best to place these immediately before the application is created and initialized, like so:
+
+		<!-- Argos Sample CSS -->
+		<link type="text/css" rel="stylesheet" href="../argos-sample/content/css/argos-sample.css" />
+
+		<!-- Argos Sample -->
+		<script type="text/javascript" src="../argos-sample/src/ApplicationModule.js"></script>
+		<script type="text/javascript" src="../argos-sample/src/views/account/List.js"></script>
+		<script type="text/javascript" src="../argos-sample/src/views/asset/List.js"></script>
+
+		<!-- Argos Sample Configuration -->
+		<script type="text/javascript" src="../argos-sample/configuration/sample/development.js"></script>
+
+		<script type="text/javascript">
+		Ext.onReady(function() {
+			var application = new Mobile.SalesLogix.Application({environment: 'development'});
+
+			application.activate();
+			application.init();
+			application.run();
+		});
+		</script>
+		
+Once the references are in there, this file must be either symlinked to, or copied to, the product's base folder.  The `.gitignore` file for the product should be aware of these development shells, and they should not be included in any commits for the product.  
+
+To setup a symlink (recommended), you can do the following (from the product's folder):
+
+		Windows:
+		mklink index-dev-sample.html ..\argos-sample\index-dev-sample.html
+		
+		Unix:
+		ln -s ../argos-sample/index-dev-sample.html index-dev-sample.html		
+		
+If the product's development shell is updated, changes should be easily merged into your shell, or, if no merge is desired, the shell can be easily recreated.
+
 ## Building And Deploying The Module
