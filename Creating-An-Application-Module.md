@@ -150,8 +150,7 @@ Next, the source files for the module must be referenced by the shell.  It's bes
 
 		<!-- Argos Sample -->
 		<script type="text/javascript" src="../argos-sample/src/ApplicationModule.js"></script>
-		<script type="text/javascript" src="../argos-sample/src/views/account/List.js"></script>
-		<script type="text/javascript" src="../argos-sample/src/views/asset/List.js"></script>
+		<!-- views would be referenced here -->
 
 		<!-- Argos Sample Configuration -->
 		<script type="text/javascript" src="../argos-sample/configuration/sample/development.js"></script>
