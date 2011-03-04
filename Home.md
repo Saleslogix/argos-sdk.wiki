@@ -6,4 +6,5 @@ You can find an overview of the various framework components here: [[Framework C
 
 ## Guides
 
-[[Setting Up CORS]]
+* [[Creating An Application Module]]
+* [[Setting Up CORS]]
