@@ -1,5 +1,3 @@
-Creating A List View
-
 ## Prerequisites
 
 It is recommended that you read through the [[Creating An Application Module]] guide as we will be using it as our starting point.
