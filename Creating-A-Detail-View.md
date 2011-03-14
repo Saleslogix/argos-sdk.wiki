@@ -1,4 +1,3 @@
-
 ## Prerequisites
 
 It is recommended that you read through the [[Creating An Application Module]] guide as we will be using it as our starting point.
@@ -152,3 +151,44 @@ We've added a new section and set the `list` property to `true` in order to chan
 The `where` property is passed to the indicated view, specified by the `view` property, in order to filter the results, and can be either an SData query string, or a function that returns an SData query string.  In the example above, we are creating a delegate to the `formatRelatedQuery` function, which takes the following as parameters: an entry, a format string, and a property name (defaults to `$key`).  When `formatRelatedQuery` is called, the code calling it only passes in the entry, which is where `createDelegate` comes in.  
 
 The 1<sup>st</sup> parameter to the `createDelegate` ensures that `this`, i.e. the scope, is the same when the method is called.  The 2<sup>nd</sup> parameter is a list of additional arguments that will be supplied when the delegate is called; Here we are specifing the format string as the only additional argument.  Lastly, the 3<sup>rd</sup> parameter indicates that we want to append the additional parameters to the original call, so the final result will be that the `formatRelatedQuery` function is called with the current entry, passed in by the calling code, and our format string, which we specified while creating the delegate.
+
+## Registering The View
+
+Before the view can be used, it must be registered with the application.  This should be done in the `loadViews` method of your application module, e.g.:
+
+```javascript
+Mobile.Sample.ApplicationModule = Ext.extend(Sage.Platform.Mobile.ApplicationModule, {
+	loadViews: function() {
+		Mobile.Sample.ApplicationModule.superclass.loadViews.apply(this, arguments);
+		
+		this.registerView(new Mobile.Sample.Account.Detail());
+	}
+});
+```
+
+## Adding The View To The Development Environment
+
+In order to test out the view in the development shell, a reference to the view's source must be added to the shell, e.g.:
+
+```html
+<!-- Argos Sample -->
+<script type="text/javascript" src="../argos-sample/src/ApplicationModule.js"></script>
+<script type="text/javascript" src="../argos-sample/src/views/account/Detail.js"></script>
+
+<!-- Argos Sample Configuration -->
+<script type="text/javascript" src="../argos-sample/configuration/sample/development.js"></script>
+```
+
+## Adding The View To The Build Script
+
+Just like we did for the `ApplicationModule.js` in the [[Creating An Application Module]] guide, we have to add the new view to the `fileIncludes` section of the build script, e.g.:
+
+```javascript
+fileIncludes: [{
+	text: 'ApplicationModule.js',
+	path: '../src/'
+},{
+	text: 'Detail.js',
+	path: '../src/views/account/'
+}]
+```
