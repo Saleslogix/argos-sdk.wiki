@@ -182,6 +182,8 @@ Ext.onReady(function() {
 </script>
 ```
 
+The module configuration should always be referenced last as it will depend on other classes declared in the module's source.
+
 Once the references are in there, this file must be either symlinked to, or copied to, the product's base folder.  The `.gitignore` file for the product should be aware of these development shells, and they should not be included in any commits for the product.  
 
 To setup a symlink (recommended), you can do the following (from the product's folder):
