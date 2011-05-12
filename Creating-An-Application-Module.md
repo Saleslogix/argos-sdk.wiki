@@ -95,18 +95,18 @@ In the `...\build` folder, you'll see two files listed in the structure above: `
 	deployDir: 'deploy/',
 	pkgs: [{
 		name: 'Sample Module',
-		file: 'app/content/javascript/argos-sample.js',
+		file: 'content/javascript/argos-sample.js',
 		isDebug: true,
 		fileIncludes: []
 	}],
 	resources: [{
 		src: '../content/',
 		dest: 'content',
-		filters: ".*(\\.css|\\.jpg|\\.png|\\.gif)"
+		filters: ".*(\\\\.css|\\\\.jpg|\\\\.png|\\\\.gif)"
 	},{
 		src: '../configuration/sample',
 		dest: 'configuration/sample',
-		filters: ".*\\.js"
+		filters: ".*\\\\.js"
 	}]
 }
 ```
