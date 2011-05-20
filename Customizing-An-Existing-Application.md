@@ -1,4 +1,3 @@
-
 ## Prerequisites
 
 It is recommended that you read through the [[Creating An Application Module]] guide, the [[Creating A List View]] guide, and the [[Creating A Detail View]] guide, as we will be expanding on the information presented.
@@ -80,7 +79,7 @@ this.registerCustomization('detail', 'account_detail', {
 });
 ```
 
-The last type, `insert`, does exactly that; it inserts the `value` as a completely new row in the layout.  Also, with this type, some additional control as to where the change should be made is provided, via the `change` property, which accepts the values `before` or `after`, the latter of which is the default if none is specified.  With the value of `before`, the new row will be inserted before the row matched by `at`, and with `after, it will be inserted after the matched row.
+The last type, `insert`, does exactly that; it inserts the `value` as a completely new row in the layout.  Also, with this type, some additional control as to where the change should be made is provided, via the `where` property, which accepts the values `before` or `after`, the latter of which is the default if none is specified.  With the value of `before`, the new row will be inserted before the row matched by `at`, and with `after, it will be inserted after the matched row.
 
 ```javascript
 this.registerCustomization('detail', 'account_detail', {
