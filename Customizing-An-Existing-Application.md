@@ -1,18 +1,19 @@
+
 ## Prerequisites
 
 It is recommended that you read through the [[Creating An Application Module]] guide, the [[Creating A List View]] guide, and the [[Creating A Detail View]] guide, as we will be expanding on the information presented.
 
 ## Methods Of Customization
 
-There are essentially three types of customizations: registered customizations, prototype customizations, and complete customizations.  The first, _registered customizations_, are customizations that are registered with the application and are applied to the layout of the detail and edit views.  Support for this type of customization for list views is planned for a future release.  
+There are essentially three types of customizations: registered customizations, prototype customizations, and complete customizations.  The first, **registered customizations**, are customizations that are registered with the application and are applied to the layout of the detail and edit views.  Support for this type of customization for list views is planned for a future release.  
 
-The second type of customization, _prototype customizations_, are customizations that are applied to a class's, generally a view's, prototype, and either extend the functionality of the view, or override it.  
+The second type of customization, **prototype customizations**, are customizations that are applied to a class's, generally a view's, prototype, and either extend the functionality of the view, or override it.  
 
-The last type of customization, _complete customizations_, are complete custom views that live on their own.  This type of customization will be discussed later.
+The last type of customization, **complete customizations**, are complete custom views that live on their own.  This type of customization will be discussed later.
 
 ## Registered Customizations
 
-The most common type of customization, _registered customizations_, are most commonly registered with the application, via the `registerCustomization` method, as part of a module's initialization process, specifically in the `loadCustomizations` method, e.g.:
+The most common type of customization, *registered customizations*, are most commonly registered with the application, via the `registerCustomization` method, as part of a module's initialization process, specifically in the `loadCustomizations` method, e.g.:
 
 ```javascript
 Mobile.Sample.ApplicationModule = Ext.extend(Sage.Platform.Mobile.ApplicationModule, {
