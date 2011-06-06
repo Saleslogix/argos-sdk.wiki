@@ -19,7 +19,7 @@ Ext.namespace('Mobile.Sample.Account');
 Next, you will need to declare the view class, e.g.:
 
 ```javascript		
-Ext.namespace('Mobile.Sample');
+Ext.namespace('Mobile.Sample.Account');
 
 Mobile.Sample.Account.List = Ext.extend(Sage.Platform.Mobile.List, {
 	id: 'account_list',
