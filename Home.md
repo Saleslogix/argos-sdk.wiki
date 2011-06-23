@@ -9,4 +9,5 @@ You can find an overview of the various framework components here: [[Framework C
 * [[Creating An Application Module]]
 * [[Creating A List View]]
 * [[Creating A Detail View]]
+* [[Customizing An Existing Application]]
 * [[Setting Up CORS]]
