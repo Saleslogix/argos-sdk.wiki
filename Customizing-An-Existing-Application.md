@@ -79,7 +79,7 @@ this.registerCustomization('detail', 'account_detail', {
 });
 ```
 
-The last type, `insert`, does exactly that; it inserts the `value` as a completely new row in the layout.  Also, with this type, some additional control as to where the change should be made is provided, via the `where` property, which accepts the values `before` or `after`, the latter of which is the default if none is specified.  With the value of `before`, the new row will be inserted before the row matched by `at`, and with `after, it will be inserted after the matched row.
+The last type, `insert`, does exactly that; it inserts the `value` as a completely new row in the layout.  Also, with this type, some additional control as to where the change should be made is provided, via the `where` property, which accepts the values `before` or `after`, the latter of which is the default if none is specified.  With the value of `before`, the new row will be inserted before the row matched by `at`, and with `after`, it will be inserted after the matched row.
 
 ```javascript
 this.registerCustomization('detail', 'account_detail', {
@@ -92,3 +92,53 @@ this.registerCustomization('detail', 'account_detail', {
 	}
 });
 ```
+
+## Prototype Customizations
+
+The second type of customization, **prototype customizations**, are customizations that are applied to a class's prototype in order to extend the functionality of the view or override it.  This type of customization is usually accomplished by use of the `Ext.override` function, e.g.:
+
+```javascript
+Ext.override(Mobile.SalesLogix.Contact.List, {		
+	contentTemplate: new Simplate([
+		'<h3>{%: $.NameLF %}</h3>',
+		'<h4>{%: $.AccountName %}</h4>',
+		'<h4>{%: Mobile.SalesLogix.Format.phone($.WorkPhone, false) %}</h4>'
+	])
+});
+```
+
+The `Ext.override` function takes two parameters, the class to operate on, and an object containing properties to be added to the class's prototype.  In the exampe above, we are overriding, i.e. replacing, the `contentTemplate` property of the `Mobile.SalesLogix.Contact.List` view in order to include the `WorkPhone` for the contact.  If you used the code above directly, there would be a small issue; the `WorkPhone` isn't being included in the SData results.  In order to do that, we need to override another property on the view, `querySelect`, but do so in a manner that doesn't replace what's already there.  We can do so by adding the following:
+
+```javascript
+Ext.override(Mobile.SalesLogix.Contact.List, {
+	//First, make sure WorkPhone is included in the SData query.
+	querySelect: Mobile.SalesLogix.Contact.List.prototype.querySelect.concat([
+		'WorkPhone'
+	]),            
+	contentTemplate: new Simplate([
+		'<h3>{%: $.NameLF %}</h3>',
+		'<h4>{%: $.AccountName %}</h4>',
+		'<h4>{%: Mobile.SalesLogix.Format.phone($.WorkPhone, false) %}</h4>'
+	])
+});
+```
+
+As you can see, we added the `querySelect` property.  Now, this syntax may look a bit strange, but what we are doing here is taking the existing `querySelect` array, `Mobile.SalesLogix.Contact.List.prototype.querySelect`, and adding the `WorkPhone` value to it, and replacing it on the prototype.  Notice that while we pass `Mobile.SalesLogix.Contact.List` to the `Ext.override` function, when referring to the prototype directly in our code, we have to use `Mobile.SalesLogix.Contact.List.prototype`.  The reason for the difference is that the `Ext.override` function takes care of referencing the `prototype` internally when applying our overrides.
+
+The previous example showed that we can safely add values to an array defined on a prototype, but what about an object, as is the case with `hashTagQueries`.  In this case, you apply a similar approach, but instead of using the `concat` method of an array, you use the `Ext.apply` function, e.g.:
+
+```javascript
+Ext.override(Mobile.SalesLogix.Account.List, {
+	hashTagQueries: Ext.apply(Mobile.SalesLogix.Account.List.prototype.hashTagQueries || {}, {
+		'linked': '$uuid ne null'
+	})
+});
+```
+
+The `Ext.apply` function, in this example, takes two arguments.  The first argument is the object we are copying properties to, which in this case is the `hashTagQueries` property of the prototype or an emtpy object if the `hashTagQueries` property has not be set.  The second argument is the object we are copying properties from.  It is worth noting that if the `hashTagQueries` property of the prototype already contains a key/value pair with the same key as one in the second argument, the value will be overwritten. 
+
+## Complete Customizations
+
+As mentioned previously, the topic of **complete customizations** are beyond the scope of this document, but will be covered at a later date.  These are the more advanced custom views that are outside the realm of a standard List, Detail, or Edit view, and generally inherit from the View class directly.
+
+If you are interested in creating custom List or Detail views, please refer to the [[Creating A List View]] and [[Creating A Detail View]] guides.
