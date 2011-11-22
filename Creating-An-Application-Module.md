@@ -59,7 +59,7 @@ In order to test your module, you'll need to create a development shell to run i
 
 Before we can go any futher, we need to decide on the namespace that we will use for all classes inside of the module.  In our own modules, we use `Mobile.<< name >>`, i.e. `Mobile.Sample` or `Mobile.SalesLogix`.  Once you have decided on a namespace, use it to setup our references - correlating to the `define()` file paths, e.g.:
 
-```
+```html
 <script type="text/javascript">
 require({
     baseUrl: "./",
@@ -71,6 +71,7 @@ require({
         { name: 'Mobile/Sample', location: '../argos-sample/src' },
         { name: 'configuration/sample', location: '../argos-sample/configuration' },
         { name: 'localization/sample', location: '../argos-sample/localization' }
+        ]
     });
 </script>
 ```
@@ -79,21 +80,28 @@ Please make sure the relative folder paths are originating from the target produ
 
 Then to finish off the `index-dev-sample.html` file we need to point the initialization code to require (load) our custom module:
 
-```
+```html
 <script type="text/javascript">
-Mobile = {};
-    
-require(['configuration/sample/development', 'Mobile/SalesLogix/Application'], function(configuration) {
+(function() {
+    var application = 'Mobile/SalesLogix/Application',
+        configuration = [
+            'configuration/sample/development'
+        ];
+    require([application].concat(configuration), function(application, configuration) {
+        var localization = [
+            'localization/en',
+            'localization/saleslogix/en',
+            'localization/sample/en'
+        ];
+        require(localization.concat('dojo/domReady!'), function() {
+            var instance = new application(configuration);
 
-    require(['localization/sample/en'], function() {
-        var application = new Mobile.SalesLogix.Application(configuration);
-
-        application.activate();
-        application.init();
-        application.run();
+            instance.activate();
+            instance.init();
+            instance.run();
+        });
     });
-    
-});
+})();
 </script>
 ```
 
@@ -299,4 +307,3 @@ http://sample-server/sdata/
 ```
 
 Next, if your SData host is on another server, you'll need to enable Cross-Origin-Request-Sharing (CORS).  You can find a document on how to set it up for IIS at: [Setting-Up-CORS](https://github.com/SageScottsdalePlatform/argos-sdk/wiki/Setting-Up-CORS).
-
