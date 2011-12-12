@@ -13,19 +13,21 @@ First, we must create a file to contain the view's source.  If you are using the
 In the [[Creating An Application Module]] guide, we decided on a base namespace that would be used for all of our classes.  For the views, we generally contain those within a unique namespace for each resource, i.e. `Mobile.Sample.Account`.  Once you have decided on a namespace, you can declare it in the file, e.g.:
 
 ```javascript
-Ext.namespace('Mobile.Sample.Account');
+define('Mobile/Sample/Views/Account/List', ['Sage/Platform/Mobile/List'], function() {});
 ```
 
 Next, you will need to declare the view class, e.g.:
 
 ```javascript		
-Ext.namespace('Mobile.Sample.Account');
+define('Mobile/Sample/Views/Account/List', ['Sage/Platform/Mobile/List'], function() {
 
-Mobile.Sample.Account.List = Ext.extend(Sage.Platform.Mobile.List, {
-	id: 'account_list',
-	icon: 'content/images/icons/sample.png',
-	exposed: false,
-	detailView: 'account_detail'	
+    return dojo.declare('Mobile.Sample.Views.Account.List', [Sage.Platform.Mobile.List], {
+
+		id: 'account_list',
+		icon: 'content/images/icons/sample.png',
+		exposed: false,
+		detailView: 'account_detail'	
+	});
 });
 ```
 
@@ -41,18 +43,21 @@ All list views should, either directly or indirectly, inherit from the platform 
 While the `Sage.Platform.Mobile.List` handles most of the interaction with SData, we do need to provide it some information, namely, the resource kind to query, the properties to select, and the order we want the results returned in.  We do this by declaring some additional properties on the view's prototype:
 
 ```javascript
-Mobile.Sample.Account.List = Ext.extend(Sage.Platform.Mobile.List, {
-	id: 'account_list',
-	icon: 'content/images/icons/sample.png',
-	exposed: false,
-	detailView: 'account_detail',
+define('Mobile/Sample/Views/Account/List', ['Sage/Platform/Mobile/List'], function() {
 
-	resourceKind: 'accounts',	
-	querySelect: [
-		'Name',
-		'Manager/Name'
-	],
-	queryOrderBy: 'Name asc'
+    return dojo.declare('Mobile.Sample.Views.Account.List', [Sage.Platform.Mobile.List], {
+		id: 'account_list',
+		icon: 'content/images/icons/sample.png',
+		exposed: false,
+		detailView: 'account_detail',
+
+		resourceKind: 'accounts',	
+		querySelect: [
+			'Name',
+			'Manager/Name'
+		],
+		queryOrderBy: 'Name asc'
+	});
 });
 ```
 
@@ -67,23 +72,26 @@ For more information on these properties, please refer to the [SData Specificati
 Now that we've defined what we want to query SData for, we can now create a template to display the data.  We can do this by overriding the `contentTemplate` for the view, e.g.:
 
 ```javascript
-Mobile.Sample.Account.List = Ext.extend(Sage.Platform.Mobile.List, {
-	contentTemplate: new Simplate([
-		'<h3>{%: $.Name %}</h3>',
-		'<h4>{%: $.Manager && $.Manager.Name %}</h4>'
-    ]),
-	
-	id: 'account_list',
-	icon: 'content/images/icons/sample.png',
-	exposed: false,
-	detailView: 'account_detail',
+define('Mobile/Sample/Views/Account/List', ['Sage/Platform/Mobile/List'], function() {
 
-	resourceKind: 'accounts',	
-	querySelect: [
-		'Name',
-		'Manager/Name'
-	],
-	queryOrderBy: 'Name asc'
+    return dojo.declare('Mobile.Sample.Views.Account.List', [Sage.Platform.Mobile.List], {
+		contentTemplate: new Simplate([
+			'<h3>{%: $.Name %}</h3>',
+			'<h4>{%: $.Manager && $.Manager.Name %}</h4>'
+		]),
+		
+		id: 'account_list',
+		icon: 'content/images/icons/sample.png',
+		exposed: false,
+		detailView: 'account_detail',
+
+		resourceKind: 'accounts',	
+		querySelect: [
+			'Name',
+			'Manager/Name'
+		],
+		queryOrderBy: 'Name asc'
+	});
 });
 ```
 
@@ -99,27 +107,30 @@ The `contentTemplate` property is a a Simplate instance and is shared by all ins
 The last thing that must be done for the list view is to override the `formatSearchQuery` method to return a query that will be executed when a user invokes a search on the view.  This can be accomplished by adding another property to the prototype, e.g.:
 
 ```javascript
-Mobile.Sample.Account.List = Ext.extend(Sage.Platform.Mobile.List, {
-	contentTemplate: new Simplate([
-		'<h3>{%: $.Name %}</h3>',
-		'<h4>{%: $.Manager && $.Manager.Name %}</h4>'
-    ]),
-	
-	id: 'account_list',
-	icon: 'content/images/icons/sample.png',
-	exposed: false,
-	detailView: 'account_detail',
+define('Mobile/Sample/Views/Account/List', ['Sage/Platform/Mobile/List'], function() {
 
-	resourceKind: 'accounts',	
-	querySelect: [
-		'Name',
-		'Manager/Name'
-	],
-	queryOrderBy: 'Name asc',
-	
-	formatSearchQuery: function(query) {
-		return String.format('Name like "{0}%"', query);
-	}
+    return dojo.declare('Mobile.Sample.Views.Account.List', [Sage.Platform.Mobile.List], {
+		contentTemplate: new Simplate([
+			'<h3>{%: $.Name %}</h3>',
+			'<h4>{%: $.Manager && $.Manager.Name %}</h4>'
+		]),
+		
+		id: 'account_list',
+		icon: 'content/images/icons/sample.png',
+		exposed: false,
+		detailView: 'account_detail',
+
+		resourceKind: 'accounts',	
+		querySelect: [
+			'Name',
+			'Manager/Name'
+		],
+		queryOrderBy: 'Name asc',
+		
+		formatSearchQuery: function(query) {
+			return String.format('Name like "${0}%"', query);
+		}
+	});
 });
 ```
 
@@ -130,15 +141,18 @@ The query returned should be a valid SData query.  You can read more about the q
 Before the view can be used, it must be registered with the application.  This should be done in the `loadViews` method of your application module, e.g.:
 
 ```javascript
-Mobile.Sample.ApplicationModule = Ext.extend(Sage.Platform.Mobile.ApplicationModule, {
-	loadViews: function() {
-		Mobile.Sample.ApplicationModule.superclass.loadViews.apply(this, arguments);
-		
-		this.registerView(new Mobile.Sample.Account.List());
-		this.registerView(new Mobile.Sample.Account.List({
-			id: 'account_related'
-		});
-	}
+define('Mobile/Sample/ApplicationModule', ['Sage/Platform/Mobile/ApplicationModule', ...], function() {
+	return dojo.declare('Mobile.Sample.ApplicationModule', Sage.Platform.Mobile.ApplicationModule, {
+
+		loadViews: function() {
+			Mobile.Sample.ApplicationModule.superclass.loadViews.apply(this, arguments);
+			
+			this.registerView(new Mobile.Sample.Account.List());
+			this.registerView(new Mobile.Sample.Account.List({
+				id: 'account_related'
+			}));
+		}
+	});
 });
 ```
 
@@ -146,15 +160,25 @@ For list views, we generally register two view instances, with one of them being
 
 ## Adding The View To The Development Environment
 
-In order to test out the view in the development shell, a reference to the view's source must be added to the shell, e.g.:
+In order to test out the view in the development shell, a reference to the view's source and configuration in our sample must be added to the packages required before initializing the application, e.g.:
 
 ```html
-<!-- Argos Sample -->
-<script type="text/javascript" src="../argos-sample/src/ApplicationModule.js"></script>
-<script type="text/javascript" src="../argos-sample/src/views/account/List.js"></script>
-
-<!-- Argos Sample Configuration -->
-<script type="text/javascript" src="../argos-sample/configuration/sample/development.js"></script>
+    <!-- Dojo -->
+    <script type="text/javascript" src="../../argos-sdk/libraries/dojo/dojo/dojo.js" data-dojo-config="parseOnLoad:true, async:true"></script>
+    <script type="text/javascript">
+    require({
+			baseUrl: "./",
+            packages: [
+			{ name: 'dojo', location: '../../argos-sdk/libraries/dojo/dojo' },
+			{ name: 'dijit', location: '../../argos-sdk/libraries/dojo/dijit' },
+			{ name: 'Sage/Platform/Mobile', location: '../../argos-sdk/src' },
+			{ name: 'Mobile/SalesLogix', location: 'src' },
+			{ name: 'Mobile/Sample', location: '../argos-sample/src' }, // Argos Sample
+			{ name: 'configuration/sample', location: '../argos-sample/configuration' },
+			{ name: 'localization/sample', location: '../argos-sample/localization' }
+			]
+     });
+    </script>
 ```
 
 ## Adding The View To The Build Script
