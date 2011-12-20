@@ -1,19 +1,19 @@
-The layout is returned in the function @createLayout()@ which is typically found as the last function of a view. The layout object (@this.layout@) is an array that contains row objects, which may contain a title with its own child rows, or just one big list of rows (Edit Views).
+The layout is returned in the function @createLayout()@ which is typically found as the last function of a view. The layout object (@this.layout@) is an array that contains row objects, which may contain a title and their own child rows (example: More Details), or just one big list of rows (Edit Views).
 
 h2. Detail View Layout
 
-The Detail View is meant to be read-only with its the details and related actions. Therefore the properties available for Detail rows are geared towards representing data, or adding the ability to do something related.
+The Detail View is meant to be read-only with all its details and related actions. Therefore the properties available for Detail rows are geared towards representing data, or adding the ability to do something related.
 
-The layout for a Detail view is described by a list of layout definitions grouped in sections containing property definitions, and related definitions.
+The layout for a detail view is described by a list of layout definitions.  There are primarily three types of layout definitions: sections, properties, and related definitions.
 
 h3. Section Definition
 
-This definition describes a new section to be displayed.  The detail view always have one default section and any additional ones are rendered sequentially after the default section.  Sections are characterized by the @children: []@ property with child rows underneath, and are treated as a collapsible header.  There are a number of options that control how the section will be displayed.
+This definition describes a new section to be displayed.  The detail views always have one default section and any additional ones are rendered sequentially after the default section.  Sections are characterized by the @children: []@ property with child rows underneath, and are treated as a collapsible header.  There are a number of options that control how the section will be rendered:
 
 * @title@: The title to be displayed as the section header.
 * @list@: is a boolean value. If *true* it will render the children rows using a list style template, when *false* as a field set.
 * @name@: Is a unique name used as an identifier (especially in customizations).
-* @collapsed@: a boolean value that determines the initial state of the section, *true* will hide any child rows.
+* @collapsed@: determines the initial state of the section, a value of *true* will hide any child rows.
 * @use@: a  template (Simplate)  that overrides the one used to display the HTML.
 * @children@: An array containing row objects, a list of child layout definitions.
 
@@ -71,7 +71,7 @@ This definition describes a related property to be displayed.  In addition to th
 * @resourcePredicate@: The resource predicate to be passed to the linked view.  This value is not commonly used.
 ** Can either be a string value or a function that accepts the feed entry and returns a string.
 
-With so many options available, some of them inclusive of other options, here are a few actual samples that you may encounter:
+With so many options available, some of them inclusive of other options, here are a few samples that you may encounter:
 
 ```javascript
 createLayout: function() {
@@ -96,11 +96,11 @@ createLayout: function() {
                 security: 'Entities/Account/CustomAction'
             }]
     },{
-        /* Related View row */
         title: this.relatedItemsText,
         list: true,
         name: 'RelatedItemsSection',
         children: [
+            /* Related View row */
             {
                 name: 'ActivityRelated',
                 icon: 'content/images/icons/To_Do_24x24.png',
@@ -108,6 +108,7 @@ createLayout: function() {
                 where: this.formatRelatedQuery.bindDelegate(this, 'AccountId eq "${0}"'),
                 view: 'activity_related'
             },
+
             /* More Complex row */
             {
                 name: 'AlarmTime',
