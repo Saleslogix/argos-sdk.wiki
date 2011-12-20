@@ -1,11 +1,14 @@
+The layout is returned in the function @createLayout()@ which is typically found as the last function of a view. The layout object (@this.layout@) is an array that contains row objects, which may contain a title with its own child rows, or just one big list of rows (Edit Views).
 
 h2. Detail View Layout
 
-The layout for a detail view is described by a list of layout definitions.  There are primarily three types of layout definitions: section definitions, property definitions, and related definitions.
+The Detail View is meant to be read-only with its the details and related actions. Therefore the properties available for Detail rows are geared towards representing data, or adding the ability to do something related.
+
+The layout for a Detail view is described by a list of layout definitions grouped in sections containing property definitions, and related definitions.
 
 h3. Section Definition
 
-This definition describes a new section to be displayed.  The detail view always have one default section and any additional ones are rendered sequentially, in order of access, after the default section.  There are a number of options that control how the section will be displayed.
+This definition describes a new section to be displayed.  The detail view always have one default section and any additional ones are rendered sequentially after the default section.  Sections are characterized by the @children: []@ property with child rows underneath, and are treated as a collapsible header.  There are a number of options that control how the section will be displayed.
 
 * @title@: The title to be displayed as the section header.
 * @list@: is a boolean value. If *true* it will render the children rows using a list style template, when *false* as a field set.
@@ -93,11 +96,11 @@ createLayout: function() {
                 security: 'Entities/Account/CustomAction'
             }]
     },{
+        /* Related View row */
         title: this.relatedItemsText,
         list: true,
         name: 'RelatedItemsSection',
         children: [
-            /* Related View row */
             {
                 name: 'ActivityRelated',
                 icon: 'content/images/icons/To_Do_24x24.png',
@@ -105,7 +108,6 @@ createLayout: function() {
                 where: this.formatRelatedQuery.bindDelegate(this, 'AccountId eq "${0}"'),
                 view: 'activity_related'
             },
-
             /* More Complex row */
             {
                 name: 'AlarmTime',
