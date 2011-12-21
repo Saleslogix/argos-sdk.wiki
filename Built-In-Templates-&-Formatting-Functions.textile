@@ -4,7 +4,7 @@ h2. Templates
 
 h2. Formatting Functions
 
-Remember, the first, and sometimes only, parameter is always the raw value.  Some formatting functions take optional parameters, which can be easily applied using Ext's Function.delegate method.
+Remember, the first, and sometimes only, parameter is always the raw value.  Some formatting functions take optional parameters, which can be easily applied using the Function.bindDelegate method.
 
 * SalesLogix
 ** @Mobile.SalesLogix.Format.address@
