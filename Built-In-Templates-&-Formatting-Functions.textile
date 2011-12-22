@@ -12,11 +12,8 @@ Remember, the first, and sometimes only, parameter is always the raw value.  Som
 *** Uses the same rules as the current SLX web client.
 ** @Mobile.SalesLogix.Format.currency@
 *** NOT LOCALIZED
-** @Mobile.SalesLogix.Format.date@
-*** NOT LOCALIZED
-*** Accepts an optional DateJS format string as the 2nd parameter.
-** @Mobile.SalesLogix.Format.fixed@
-*** Accepts an optional precision value as the 2nd parameter.
+** @Mobile.SalesLogix.Format.nameLF@
+*** Applies @Mobile.SalesLogix.Template.nameLF@ template.
 
 * SDK
 ** @Sage.Platform.Mobile.Format.encode@
@@ -24,5 +21,17 @@ Remember, the first, and sometimes only, parameter is always the raw value.  Som
 ** @Sage.Platform.Mobile.Format.link@
 ** @Sage.Platform.Mobile.Format.mail@
 ** @Sage.Platform.Mobile.Format.trim@
+** @Sage.Platform.Mobile.Format.date@
+*** NOT LOCALIZED
+*** Accepts an optional DateJS format string as the 2nd parameter.
+** @Sage.Platform.Mobile.Format.fixed@
+*** Accepts an optional precision value as the 2nd parameter.
+** @Sage.Platform.Mobile.Format.percent@
+** @Sage.Platform.Mobile.Format.yesNo@
+** @Sage.Platform.Mobile.Format.bool@
+** @Sage.Platform.Mobile.Format.nl2br@
+** @Sage.Platform.Mobile.Format.timespan@
+
+
 
 Also, all SDK format functions are also applied to the product's @Format@ object, i.e. @Sage.Platform.Mobile.Format.link@ and @Mobile.SalesLogix.Format.link@ are the same function.
