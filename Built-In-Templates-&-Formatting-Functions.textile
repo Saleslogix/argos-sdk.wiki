@@ -31,7 +31,11 @@ Remember, the first, and sometimes only, parameter is always the raw value.  Som
 ** @Sage.Platform.Mobile.Format.bool@
 ** @Sage.Platform.Mobile.Format.nl2br@
 ** @Sage.Platform.Mobile.Format.timespan@
+** @Sage.Platform.Mobile.Format.canvasDraw@
+*** This requires a @canvas@ (DOM) object as second parameter
+*** Optional @options@ parameter to specify drawing properties: .scale, .lineWidth, .penColor
+** @Sage.Platform.Mobile.Format.imageFromVector@
+*** Additional @options@ accepted for generating &lt;img&gt; HTML element:  .width, .height, .title 
 
 
-
-Also, all SDK format functions are also applied to the product's @Format@ object, i.e. @Sage.Platform.Mobile.Format.link@ and @Mobile.SalesLogix.Format.link@ are the same function.
+All SDK format functions are also applied to the product's @Format@ object, i.e. @Sage.Platform.Mobile.Format.link@ and @Mobile.SalesLogix.Format.link@ are the same function.
