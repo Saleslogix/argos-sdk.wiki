@@ -6,8 +6,12 @@ You can find an overview of the various framework components here: [[Framework C
 
 ## Guides
 
+* [[Framework-Components]]
 * [[Creating An Application Module]]
 * [[Creating A List View]]
 * [[Creating A Detail View]]
+* [[Detail-View-Layout]]
+* [[Edit-View-Layout]]
 * [[Customizing An Existing Application]]
+* [[Built-In-Templates-&-Formatting-Functions]]
 * [[Setting Up CORS]]
