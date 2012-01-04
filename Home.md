@@ -6,7 +6,6 @@ You can find an overview of the various framework components here: [[Framework C
 
 ## Guides
 
-* [[Framework-Components]]
 * [[Creating An Application Module]]
 * [[Creating A List View]]
 * [[Creating A Detail View]]
