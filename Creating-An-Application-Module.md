@@ -252,7 +252,7 @@ Open the `module-fragment.html` file in the base folder and add your stylesheet 
 <script type="text/javascript" src="content/javascript/argos-sample.js"></script>
 ```
 
-This fragment will be injected into the main `index.aspx` and `index-nocache.aspx` files when the module is deployed via AA. If you are not deploying via AA you will then to manually copy and paste the above lines directly into `index.aspx` and `index-nocache.aspx` at the `<!-- {{modules}} -->` marker to get the following result:
+This fragment will be injected into all `index` files when the module is deployed via AA. If you are not deploying via AA you will then to manually copy and paste the above lines directly into `index.aspx` and `index-nocache.aspx` at the `<!-- {{modules}} -->` marker to get the following result:
 
 ```
 <!-- Application -->
@@ -262,6 +262,22 @@ This fragment will be injected into the main `index.aspx` and `index-nocache.asp
 <!-- Sample -->
 <link type="text/css" rel="stylesheet" href="content/css/sample.css" />
 <script type="text/javascript" src="content/javascript/argos-sample.js"></script>
+```
+
+If you plan to use the static html versions, `index.html` and `index-nocache.html`, then you forfeit the configuration and localization detection provided by the dynamic adapter. Follow the same instructions for the `aspx` versions (above) by injecting the fragment then proceed to specify your configuration and locale directly:
+
+```
+        var application = 'Mobile/SalesLogix/Application',
+            configuration = [
+                'configuration/production',
+                'configuration/sample/production'
+            ];
+        require([application].concat(configuration), function(application, configuration) {
+            var localization = [
+                'localization/en',
+                'localization/saleslogix/en',
+                'localization/sample/en' 
+            ];
 ```
 
 ## Defining The Module
