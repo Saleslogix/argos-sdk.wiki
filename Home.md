@@ -11,6 +11,7 @@ You can find an overview of the various framework components here: [[Framework C
 * [[Creating A Detail View]]
 * [[Detail-View-Layout]]
 * [[Edit-View-Layout]]
+* [[Views-Life-Cycle]]
 * [[Customizing An Existing Application]]
 * [[Built-In-Templates-&-Formatting-Functions]]
 * [[Setting Up CORS]]
