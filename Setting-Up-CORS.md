@@ -1,3 +1,11 @@
+There are a number of ways to enable a site to support Cross-Origin Resource Sharing (CORS).
+
+With An IHttpModule
+===================
+A sample IHttpModule to enable CORS can be found here: https://gist.github.com/4113849.
+
+With ISAPI Rewrite
+===================
 * Install [ISAPI_Rewrite Lite v3](http://www.helicontech.com/isapi_rewrite/).
 * At root of website, create an empty `options.txt`.
 	* If your website uses authentication, placing this file outside of your website is a good idea.  That way the OPTIONS request doesn’t need to worry about authentication.
@@ -38,3 +46,7 @@
 		RewriteCond %{HTTP:Origin} .+
 		RewriteHeader METHOD OPTIONS GET
 * Apply the configuration.
+
+Other Resources
+===============
+http://enable-cors.org/
