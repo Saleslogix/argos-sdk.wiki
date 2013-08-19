@@ -23,7 +23,7 @@ content/css/themes/swiftpage/variables.less : defines our global less variables 
  * Run `grunt less` from the command line, this will output a minified css to include in your production index.html files
 * Change your production index html file to use your new theme (remove the SDK's theme reference)
 
-The argos-sample application module now has a custom theme. Here is the commit that created it: https://github.com/Saleslogix/argos-sample/commit/f03d42975d53e9f8c5d51b6cb9e724d2dfae05bd
+The [argos-sample](https://github.com/Saleslogix/argos-sample) application module now has a custom theme. Here is the commit that created it: https://github.com/Saleslogix/argos-sample/commit/f03d42975d53e9f8c5d51b6cb9e724d2dfae05bd
 ## Development
 You should include a reference to less.js in your index-dev.* file, and then add your .less file. The file will be compiled into css when your app loads. You should remove a reference to the SDK's .less theme file, as yours will be extending and rebuilding it. You need to add .less as a text/css mime type to your webserver if it is not already.
 ```
