@@ -11,14 +11,14 @@ content/css/themes/swiftpage/variables.less : defines our global less variables 
 
 ## Creating your own theme by extending the swiftpage theme
 * Create a new less file in your application directory
-* Add an @import "path/to/sdk/content/css/themes/swiftpage.less"
+* Add an @import "path/to/sdk/content/css/themes/swiftpage.less" ([Sample](https://github.com/Saleslogix/argos-sample/commit/f03d42975d53e9f8c5d51b6cb9e724d2dfae05bd#diff-2))
 * Override any variables that are defined the content/css/themes/swiftpage/variables.less file
 * Add your custom .less file to whatever build program you decide to use. Here is how to use grunt:
  * Install [nodejs](http://nodejs.org/)
  * Run `npm install -g grunt-cli` from the command line (this enabled the `grunt` command. [see gruntjs](https://gruntjs.com))
  * Open a command prompt in your root application directory (products/*)
  * Run `npm install grunt-contrib-less --save-dev` ([Plugin Reference](https://npmjs.org/package/grunt-contrib-less))
- * Create a new Gruntfile.js ([Sample](https://github.com/Saleslogix/argos-sdk/blob/develop/Gruntfile.js))
+ * Create a new Gruntfile.js ([Sample](https://github.com/Saleslogix/argos-sample/commit/f03d42975d53e9f8c5d51b6cb9e724d2dfae05bd#diff-1))
  * Ensure your themes .less file is included in the Gruntfile.js
  * Run `grunt less` from the command line, this will output a minified css to include in your production index.html files
 * Change your production index html file to use your new theme (remove the SDK's theme reference)
