@@ -1,4 +1,3 @@
-# Creating A Theme (Draft)
 Version 2.3 introduced a new theme layout that uses [LESS](http://lesscss.org/). The new themes are located in the content/css/themes/ folder. The main index file for each theme is located within the themes folder, supporting files would go into a folder named after that theme. For example, here is the layout for the new "swiftpage" theme:
 
 content/css/themes/swiftpage.less : main index, imports all files it needs for the theme
