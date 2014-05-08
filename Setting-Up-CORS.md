@@ -22,7 +22,7 @@ With ISAPI Rewrite
 * Add the appropriate headers:
 	* `Access-Control-Allow-Origin`: *
 	* `Access-Control-Allow-Methods`: GET, PUT, POST, DELETE, OPTIONS
-	* `Access-Control-Allow-Headers`: X-Requested-With, Authorization, X-Authorization, X-Authorization-Mode, User-Agent, Accept, Content-Type, If-Match, Cookie	
+	* `Access-Control-Allow-Headers`: X-Requested-With, Authorization, X-Authorization, X-Authorization-Mode, User-Agent, Accept, Content-Type, If-Match, Cookie, X-Applicaton-Name, X-Application-Version	
 		* __Note:__ You MUST specify headers.  A wildcard does not appear to work.
 	* `Access-Control-Max-Age`: 1728000	
 		* __Note:__ Although this is supposed to tell the browser to cache the preflight response, it does not appear to currently be supported.
