@@ -1,4 +1,3 @@
-# Dynamic Application Modules
 Starting in version 3.5 the application module supports dynamic loading. This means when mobile loads initially and you see the login page, your customization would NOT be loaded. When the application finishes sequences to initialize state (AppStatePromises), `initModulesDynamic` is fired by the `Application` instance, this will invoke the `initDynamic` function on every registered `ApplicationModule`. The `ApplicationModule` base class now has four new methods:
 
 * initDynamic - Entry point, invoked by the `Application` instance. Most customizers should not worry about this method.
