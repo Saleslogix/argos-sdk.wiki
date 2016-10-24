@@ -7,7 +7,7 @@ You can find an overview of the various framework components here: [[Framework C
 ## Guides
 
 * [[Creating An Application Module]]
-* [[Dynamic Modules]]
+  * [[Dynamic Application Modules]]
 * [[Creating A List View]]
 * [[Creating A Detail View]]
 * [[Detail-View-Layout]]
